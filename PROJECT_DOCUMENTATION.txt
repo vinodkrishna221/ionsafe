@@ -1,0 +1,1737 @@
+================================================================================
+                            IONSAFE PROJECT DOCUMENTATION
+================================================================================
+                          COMPREHENSIVE DEVELOPER & USER GUIDE
+                                   Version 2.0
+================================================================================
+
+PROJECT OVERVIEW
+================================================================================
+
+Project Name: IonSafe - Advanced Quantum Circuit Simulator & Educational Platform
+Description: A sophisticated Django-based web application that simulates quantum 
+             circuits using Qiskit, providing comprehensive educational tools for 
+             quantum computing concepts, protocols, and interactive learning.
+
+Target Users: 
+- Students learning quantum computing fundamentals
+- Educators teaching quantum physics and computer science
+- Quantum computing enthusiasts and researchers
+- Developers interested in quantum programming
+
+Purpose: 
+Comprehensive interactive learning platform for quantum computing principles with 
+real-time simulation, advanced visualization capabilities, and step-by-step 
+educational guidance.
+
+Core Problems Solved:
+- Enables interactive learning of quantum computing principles through hands-on simulation
+- Provides real-time simulation of quantum circuits and advanced quantum protocols  
+- Offers sophisticated visualization tools for quantum states, circuits, and probability distributions
+- Demonstrates complex quantum protocols like superdense coding with educational depth
+- Educational step-by-step analysis of quantum operations with state management
+- Bridges the gap between theoretical quantum computing and practical implementation
+- Makes quantum computing concepts accessible without requiring quantum hardware
+
+================================================================================
+TECHNOLOGY STACK & ARCHITECTURE
+================================================================================
+
+Backend Technologies:
+- Django 4.2+ (Web Framework)
+  * Model-View-Controller (MVC) architecture pattern
+  * RESTful API design with JSON responses
+  * Built-in security features (CSRF protection, XSS prevention)
+  * SQLite database for development (PostgreSQL/MySQL ready for production)
+  * WhiteNoise middleware for static file serving
+  * Django admin interface for management
+
+- Qiskit 1.0+ (Quantum Computing Framework)
+  * Quantum circuit construction and manipulation
+  * Advanced quantum state simulation and analysis
+  * Comprehensive quantum gate operations (H, X, Y, Z, S, T, CNOT)
+  * Statevector calculations and quantum state evolution
+  * Bell state creation and entanglement simulation
+  * Measurement simulation with probabilistic outcomes
+
+- Qiskit Aer 0.14+ (High-Performance Quantum Simulator)
+  * Backend quantum simulation engine with optimized performance
+  * Measurement probability calculations with statistical accuracy
+  * Quantum noise simulation capabilities for realistic modeling
+  * Multi-qubit system simulation (supports up to 10+ qubits)
+  * Shot-based simulation for statistical analysis
+
+- Matplotlib 3.7.0 (Scientific Visualization)
+  * Circuit diagram generation with publication-quality output
+  * Bloch sphere visualization for single-qubit quantum states
+  * Scientific plotting capabilities for probability distributions
+  * Base64 image encoding for web integration
+  * IQP (IBM Quantum) style circuit rendering
+
+- Additional Python Libraries:
+  * NumPy 1.24.0+ for numerical computations
+  * Pillow 10.0.0+ for image processing
+  * io and base64 for binary data handling
+
+Frontend Technologies:
+- HTML5 (Modern Semantic Structure)
+  * Semantic markup with accessibility considerations
+  * Modern web standards compliance
+  * Responsive layout structure with grid systems
+  * SVG integration for interactive circuit visualization
+  * Progressive enhancement principles
+
+- CSS3 (Advanced Styling & Animation)
+  * Modern gradient designs with sophisticated color schemes
+  * CSS Grid and Flexbox layouts for responsive design
+  * Advanced animations and transitions (cubic-bezier easing)
+  * Custom quantum-themed styling with visual effects
+  * Responsive design principles for multiple screen sizes
+  * CSS variables for consistent theming
+  * Box-shadow and text-shadow effects for depth
+
+- Vanilla JavaScript ES6+ (Advanced Interactivity)
+  * No external frameworks - pure modern JavaScript
+  * ES6+ features: classes, arrow functions, template literals
+  * Advanced DOM manipulation with efficient event handling
+  * Complex animation systems with state management
+  * Object-oriented programming patterns
+  * Asynchronous programming with fetch API
+  * Map and Set data structures for efficient state management
+  * Module-based architecture with class separation
+
+Development & Deployment Tools:
+- Python 3.8+ (Core Programming Language)
+- pip (Package Manager with requirements.txt)
+- Git (Version Control System)
+- SQLite (Development Database)
+- Django Development Server (runserver command)
+- WhiteNoise (Static File Serving in Production)
+- WSGI/ASGI (Web Server Gateway Interface)
+
+================================================================================
+SYSTEM ARCHITECTURE
+================================================================================
+
+Architecture Pattern: Model-View-Controller (MVC) with Django
+
+Component Structure:
+┌─────────────────┐    HTTP Requests    ┌─────────────────┐
+│   Frontend      │ ──────────────────► │   Django Views │
+│   (HTML/CSS/JS) │                     │   (Controllers) │
+└─────────────────┘                     └─────────────────┘
+         ▲                                        │
+         │                                        ▼
+         │ JSON Responses                ┌─────────────────┐
+         └───────────────────────────────│   Qiskit Engine │
+                                         │   (Quantum Sim) │
+                                         └─────────────────┘
+
+Data Flow:
+1. Frontend sends HTTP requests to Django views
+2. Views process requests and interact with Qiskit for quantum simulation
+3. Qiskit returns simulation results to views
+4. Views format results as JSON responses to frontend
+5. Frontend updates UI based on JSON responses
+
+================================================================================
+CORE FEATURES & FUNCTIONALITY
+================================================================================
+
+1. Superdense Coding Protocol Simulation
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - Interactive bit selection interface (00, 01, 10, 11) with real-time updates
+   - Complete protocol implementation following quantum communication standards
+   - Real-time quantum circuit visualization with animated qubit movement
+   - Step-by-step protocol demonstration with 7 detailed analysis phases
+   - Educational learning tabs with comprehensive explanations
+   - Probability analysis with statistical measurement results
+   - Visual encoding demonstration based on Alice's bit selection
+   - Bell pair creation with H + CNOT gate sequence
+   - Alice's encoding using Identity, Pauli-X, Pauli-Z, or combined XZ operations
+   - Bob's decoding with CNOT + Hadamard sequence
+   - Final measurement with quantum state collapse simulation
+   - Success rate tracking and verification
+
+2. Custom Quantum Circuit Builder
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - Advanced drag-and-drop interface for intuitive circuit construction
+   - Comprehensive gate palette with 7 quantum gates:
+     * Hadamard (H): Creates superposition states |+⟩ and |-⟩
+     * Pauli-X: Quantum NOT gate (bit flip operation)
+     * Pauli-Y: Rotation around Y-axis with phase
+     * Pauli-Z: Phase flip operation (|0⟩ → |0⟩, |1⟩ → -|1⟩)
+     * S Gate: Phase gate (√Z rotation)
+     * T Gate: π/8 phase rotation
+     * CNOT (CX): Controlled-X gate for entanglement creation
+   - Dynamic circuit visualization with real-time updates
+   - Statevector analysis with complex amplitude representations
+   - Measurement probability calculations for all basis states
+   - Bloch sphere visualization for single-qubit quantum states
+   - Multi-qubit system support (configurable from 1 to 10 qubits)
+   - Gate positioning with precise placement control
+   - Circuit validation and error detection
+   - Visual feedback during gate placement and removal
+
+3. Advanced Quantum Circuit Visualization Engine
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - SVG-based circuit rendering for scalable, crisp graphics
+   - Animated qubit movement through quantum gates with smooth transitions
+   - Visual quantum state representations with color-coded indicators
+   - Progressive qubit motion system (no backward movement)
+   - Gate highlighting and activation effects with timing coordination
+   - Entanglement visualization with animated connection lines
+   - Circuit depth analysis and gate positioning optimization
+   - Real-time circuit updates based on user interactions
+   - Professional-quality circuit diagrams suitable for presentations
+   - Responsive design adapting to different screen sizes
+
+4. Step-by-Step Analysis System
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - 7 detailed analytical steps for superdense coding protocol:
+     1. Initial state preparation (|00⟩)
+     2. Bell pair creation with entanglement
+     3. Alice's encoding operation
+     4. Quantum state after encoding
+     5. Bob's decoding CNOT operation
+     6. Bob's Hadamard operation
+     7. Final measurement and result verification
+   - State-based navigation with comprehensive state management
+   - Quantum state probability tracking at each step
+   - Visual progress indicators with golden highlighting
+   - Forward/backward navigation with instant state restoration
+   - Complete circuit state persistence including qubit positions
+   - Memory-efficient state storage using JavaScript Maps
+   - Automatic cleanup of previous states on new simulations
+
+5. Probability Analysis & Statistical Visualization
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - Real-time probability histogram generation and updates
+   - 2^n quantum state visualization based on qubit count
+   - Integration with actual Qiskit simulation results
+   - Interactive bar charts with smooth animated transitions
+   - Detailed quantum state breakdowns with amplitude information
+   - Color-coded probability distributions with intensity scaling
+   - Statistical analysis including shot count and success rates
+   - Most likely outcome indicators with confidence levels
+   - Probability evolution tracking during step-by-step analysis
+
+6. Educational Learning System
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - 5 comprehensive learning tabs covering quantum concepts:
+     * Overview: Superdense coding protocol introduction
+     * Bell Pair: Entanglement creation and properties
+     * Encoding: Alice's message encoding techniques
+     * Decoding: Bob's message recovery process
+     * Measurement: Quantum measurement and state collapse
+   - Dynamic content updates based on user selections
+   - Visual feedback for learning progression
+   - Protocol explanations with direct circuit correlation
+   - Key concept highlighting with visual cues
+   - Progressive learning structure from basic to advanced concepts
+   - Interactive elements enhancing engagement
+
+7. Statevector and Measurement Analysis
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - Complex amplitude representations (real and imaginary parts)
+   - Measurement probability calculations with statistical accuracy
+   - Quantum state evolution tracking through circuit execution
+   - Real-time state updates during simulation progression
+   - Amplitude visualization with magnitude and phase information
+   - Basis state decomposition for multi-qubit systems
+   - Normalization verification for quantum state validity
+
+8. Bloch Sphere Visualization (Single Qubits)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - 3D quantum state representation on Bloch sphere
+   - Real-time state evolution display during gate operations
+   - Interactive Bloch sphere rendering with publication quality
+   - Automatic generation for single-qubit custom circuits
+   - Visual correlation between circuit operations and Bloch sphere changes
+
+9. Advanced User Interface Features
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   - Mode switching between Superdense Coding and Custom Circuit building
+   - Responsive design with mobile and tablet compatibility
+   - Keyboard shortcuts for enhanced productivity
+   - Real-time feedback and loading states
+   - Comprehensive error handling with user-friendly messages
+   - Context-sensitive help and tooltips
+   - Professional gradient styling with quantum-themed aesthetics
+   - Accessibility features for inclusive design
+
+================================================================================
+TECHNICAL IMPLEMENTATION DETAILS
+================================================================================
+
+Frontend Architecture (JavaScript ES6+ Classes):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. CircuitRenderer Class (Primary Visualization Engine)
+   ┌──────────────────────────────────────────────────────────────────┐
+   │ CircuitRenderer Class - Advanced SVG Circuit Visualization        │
+   ├──────────────────────────────────────────────────────────────────┤
+   │ Core Methods:                                                    │
+   │ • drawCircuit()           - Primary circuit rendering            │
+   │ • animateQubits()         - Smooth qubit movement animation      │
+   │ • stepAnalysis()          - Step-by-step quantum analysis        │
+   │ • drawGate()              - Individual gate rendering            │
+   │ • drawCNOTGate()          - Controlled gate visualization        │
+   │ • drawMeasurement()       - Measurement symbol rendering         │
+   │                                                                  │
+   │ Advanced Features:                                               │
+   │ • SVG-based scalable graphics                                   │
+   │ • Progressive qubit animation system                            │
+   │ • State-based step navigation                                   │
+   │ • Visual effects coordination                                   │
+   │ • Responsive design adaptation                                  │
+   │ • Gate positioning optimization                                 │
+   └──────────────────────────────────────────────────────────────────┘
+
+2. CustomCircuitBuilder Class (Interactive Circuit Construction)
+   ┌──────────────────────────────────────────────────────────────────┐
+   │ CustomCircuitBuilder Class - Drag-and-Drop Circuit Builder       │
+   ├──────────────────────────────────────────────────────────────────┤
+   │ Core Methods:                                                    │
+   │ • dragHandler()           - Drag-and-drop event management       │
+   │ • createDropZones()       - Dynamic drop zone generation         │
+   │ • gateManagement()        - Gate placement and removal           │
+   │ • circuitValidation()     - Real-time circuit validation         │
+   │ • updateVisualization()   - Live circuit updates                 │
+   │                                                                  │
+   │ Advanced Features:                                               │
+   │ • Intuitive drag-and-drop interface                            │
+   │ • Real-time visual feedback                                     │
+   │ • Gate palette management                                       │
+   │ • Multi-qubit support (1-10 qubits)                           │
+   │ • Circuit validation and error detection                       │
+   │ • Responsive gate positioning                                  │
+   └──────────────────────────────────────────────────────────────────┘
+
+3. QuantumSimulator Class (API Integration & Coordination)
+   ┌──────────────────────────────────────────────────────────────────┐
+   │ QuantumSimulator Class - Central Coordination Hub                │
+   ├──────────────────────────────────────────────────────────────────┤
+   │ Core Methods:                                                    │
+   │ • simulate()              - API communication management         │
+   │ • displayResults()        - Result processing and visualization  │
+   │ • stateManagement()       - Application state coordination       │
+   │ • modeSwitch()            - Seamless mode transitions            │
+   │ • errorHandling()         - Comprehensive error management       │
+   │                                                                  │
+   │ Advanced Features:                                               │
+   │ • Asynchronous API communication                                │
+   │ • Result caching and optimization                               │
+   │ • Cross-component coordination                                  │
+   │ • State synchronization                                         │
+   │ • Error recovery mechanisms                                     │
+   │ • Performance optimization                                      │
+   └──────────────────────────────────────────────────────────────────┘
+
+Backend API Architecture (Django Views):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Superdense Coding Simulation Endpoint:
+   ➜ URL: /api/simulate_sdc/ (POST)
+   ➜ Function: simulate_superdense_coding(request)
+   ➜ Features:
+     • Complete superdense coding protocol implementation
+     • Bell pair creation with H + CNOT sequence
+     • Alice's encoding based on input bits (Identity, X, Z, XZ)
+     • Bob's decoding with CNOT + H sequence
+     • Statistical measurement simulation (1024 shots)
+     • Circuit diagram generation with base64 encoding
+     • Probability distribution calculation
+     • Error handling and validation
+
+2. Custom Circuit Simulation Endpoint:
+   ➜ URL: /api/simulate_custom/ (POST)
+   ➜ Function: simulate_custom_circuit(request)
+   ➜ Features:
+     • Dynamic circuit construction from gate list
+     • Multi-qubit system support (auto-detected from gates)
+     • Comprehensive gate support (H, X, Y, Z, S, T, CNOT)
+     • Statevector calculation with complex amplitudes
+     • Measurement probability analysis
+     • Bloch sphere generation for single qubits
+     • Circuit diagram generation
+     • Amplitude and phase information
+
+State Management System (Advanced JavaScript Architecture):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• savedStates Map Structure:
+  ➜ Key: Step index (0, 1, 2, ... , 6)
+  ➜ Value: Complete circuit state object
+    {
+      step: number,
+      qubitPositions: {qubit0: {x, y}, qubit1: {x, y}},
+      visualEffects: {activeGates: [], highlights: []},
+      quantumState: {amplitudes: [], probabilities: []},
+      timestamp: Date.now()
+    }
+
+• qubitStates Map Structure:
+  ➜ Key: Qubit identifier ('qubit-0', 'qubit-1')
+  ➜ Value: Qubit state object
+    {
+      position: {x: number, y: number},
+      state: 'superposition' | 'entangled' | 'measured',
+      visualClass: 'qubit-superposition' | 'qubit-entangled',
+      lastUpdate: timestamp
+    }
+
+• State Management Features:
+  ➜ Progressive execution: Each step builds on previous position
+  ➜ Efficient memory usage: Map-based storage optimization
+  ➜ Automatic cleanup: Previous states cleared on new simulations
+  ➜ Instant restoration: Previous button removes current, restores previous
+  ➜ State validation: Ensures state consistency across navigation
+
+Animation & Visual Effects System:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• CSS Transitions & Animations:
+  ➜ Cubic-bezier easing for natural motion curves
+  ➜ Duration optimization for smooth 60fps performance
+  ➜ GPU-accelerated transforms for efficiency
+  ➜ Staggered animations for visual appeal
+
+• SVG Animation Coordination:
+  ➜ Synchronized qubit movement through circuit
+  ➜ Gate activation effects with precise timing
+  ➜ Entanglement visualization with animated connections
+  ➜ Visual trails showing qubit paths
+  ➜ Progressive highlighting of current operations
+
+• Interactive Feedback Systems:
+  ➜ Hover effects on interactive elements
+  ➜ Click animations with visual confirmation
+  ➜ Drag-and-drop visual feedback
+  ➜ Loading states with spinner animations
+  ➜ Success/error notifications with slide-in effects
+
+Probability Visualization System:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Dynamic Histogram Generation:
+  ➜ Real-time calculation of 2^n quantum states
+  ➜ Color-coded probability bars with intensity scaling
+  ➜ Animated transitions between probability distributions
+  ➜ Responsive bar chart layout
+  ➜ Most likely outcome highlighting
+
+• Statistical Analysis Integration:
+  ➜ Integration with Qiskit simulation results
+  ➜ Shot-based statistical accuracy (1024 shots default)
+  ➜ Probability normalization verification
+  ➜ Real-time updates during step-by-step analysis
+  ➜ Basis state labeling with quantum notation
+
+Error Handling & Validation:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Frontend Validation:
+  ➜ Input validation before API calls
+  ➜ Circuit validation during construction
+  ➜ Real-time error feedback to users
+  ➜ Graceful degradation for unsupported features
+
+• Backend Error Handling:
+  ➜ Comprehensive try-catch blocks
+  ➜ Detailed error messages for debugging
+  ➜ HTTP status code management
+  ➜ Qiskit error translation for user understanding
+
+• User Experience:
+  ➜ Non-blocking error notifications
+  ➜ Recovery suggestions for common issues
+  ➜ Fallback states for failed operations
+  ➜ Clear error messaging with actionable advice
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+Directory Layout:
+ionsafe/
+├── frontend/              # HTML templates
+│   └── index.html         # Main application interface
+├── ionsafe/               # Django project configuration
+│   ├── settings.py        # Project settings
+│   ├── urls.py           # URL routing
+│   ├── wsgi.py           # WSGI configuration
+│   └── asgi.py           # ASGI configuration
+├── quantum/               # Quantum simulation Django app
+│   ├── views.py          # API endpoints and simulation logic
+│   ├── urls.py           # App-specific URL routing
+│   ├── models.py         # Database models (minimal for this project)
+│   └── admin.py          # Django admin configuration
+├── static/                # Static assets
+│   ├── app.js            # Main JavaScript application (3900+ lines)
+│   └── style.css         # Styling and animations (1400+ lines)
+├── staticfiles/           # Collected static files for deployment
+├── manage.py             # Django management script
+├── requirements.txt      # Python dependencies
+└── README.md             # Basic project information
+
+================================================================================
+KEY FEATURES BREAKDOWN
+================================================================================
+
+1. Interactive Quantum Gates:
+   - Hadamard (H): Creates superposition states
+   - Pauli Gates (X, Y, Z): Single-qubit rotations
+   - Phase Gates (S, T): Phase shift operations
+   - CNOT: Two-qubit entanglement gate
+   - Measurement: Quantum state collapse simulation
+
+2. Superdense Coding Implementation:
+   - Bell pair creation with H + CNOT
+   - Alice's encoding using X and Z gates
+   - Bob's decoding with CNOT + H
+   - Measurement and result verification
+   - Complete protocol demonstration
+
+3. Visual Effects System:
+   - Qubit state indicators (superposition, entanglement, measured)
+   - Animated gate activations with glow effects
+   - Progressive qubit movement with trails
+   - Entanglement connection visualization
+   - Current step highlighting with golden borders
+
+4. Probability Analysis Features:
+   - Real-time histogram generation for all possible quantum states
+   - Integration with actual Qiskit simulation results
+   - Step-by-step probability evolution tracking
+   - Color-coded probability bars with intensity scaling
+   - Most likely outcome indicators
+
+================================================================================
+ADVANCED TECHNICAL FEATURES
+================================================================================
+
+State-Based Step Navigation:
+- Next Button: Executes new steps and saves complete states
+- Previous Button: Removes current state and restores previous
+- State Persistence: Includes qubit positions, visual effects, quantum states
+- Memory Management: Efficient Map-based storage with automatic cleanup
+
+Enhanced Qubit Animation:
+- Progressive movement: Each step starts from previous step's end position
+- No backward motion: Qubits only move forward through the circuit
+- Visual trails: Animated paths showing qubit movement
+- State-specific styling: Different colors for different quantum states
+
+Quantum State Visualization:
+- 2^n state histogram for n-qubit systems
+- Real-time updates during step navigation
+- Integration with backend simulation results
+- Animated transitions between probability states
+
+Educational Learning System:
+- 5 comprehensive tabs covering quantum concepts
+- Dynamic content based on user selections
+- Visual feedback for learning progression
+- Protocol explanations with circuit correlation
+
+================================================================================
+API DESIGN & ENDPOINTS
+================================================================================
+
+RESTful API Architecture:
+The IonSafe backend provides a clean, RESTful API interface for quantum circuit
+simulation. All endpoints accept JSON input and return JSON responses with 
+comprehensive error handling and validation.
+
+Endpoint 1: Superdense Coding Simulation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+POST /api/simulate_sdc/
+
+Description: Simulates the complete superdense coding quantum communication protocol
+
+Request Format:
+{
+  "bits": "01"  // Valid values: "00", "01", "10", "11"
+}
+
+Response Format (Success):
+{
+  "success": true,
+  "input_bits": "01",
+  "decoded_bits": "01",
+  "probabilities": {
+    "00": 0.0,
+    "01": 1.0,    // ~100% probability for successful protocol
+    "10": 0.0,
+    "11": 0.0
+  },
+  "circuit_image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...", // Base64 PNG
+  "shots": 1024,
+  "success_rate": 0.998,
+  "execution_time": 0.045,  // seconds
+  "quantum_fidelity": 0.999
+}
+
+Response Format (Error):
+{
+  "success": false,
+  "error": "Invalid bits. Must be 00, 01, 10, or 11",
+  "error_code": "INVALID_INPUT",
+  "timestamp": "2025-08-28T10:30:00Z"
+}
+
+Implementation Details:
+• Creates Bell pair using H + CNOT gate sequence
+• Applies Alice's encoding based on input bits:
+  - "00": Identity operation (no gates)
+  - "01": Pauli-X gate
+  - "10": Pauli-Z gate  
+  - "11": Pauli-X followed by Pauli-Z
+• Performs Bob's decoding with CNOT + H sequence
+• Measures both qubits for classical bit recovery
+• Runs 1024 shots for statistical accuracy
+• Generates publication-quality circuit diagram
+• Validates quantum protocol fidelity
+
+Endpoint 2: Custom Circuit Simulation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+POST /api/simulate_custom/
+
+Description: Simulates user-defined quantum circuits with comprehensive analysis
+
+Request Format:
+{
+  "gates": [
+    {"gate": "h", "qubit": 0, "position": 0},
+    {"gate": "cx", "control": 0, "target": 1, "position": 1},
+    {"gate": "z", "qubit": 1, "position": 2}
+  ]
+}
+
+Supported Gates:
+• "h" (Hadamard): Creates superposition, requires "qubit" parameter
+• "x" (Pauli-X): Bit flip, requires "qubit" parameter
+• "y" (Pauli-Y): Bit and phase flip, requires "qubit" parameter
+• "z" (Pauli-Z): Phase flip, requires "qubit" parameter
+• "s" (Phase): π/2 phase shift, requires "qubit" parameter
+• "t" (T-gate): π/4 phase shift, requires "qubit" parameter
+• "cx"/"cnot": Controlled-X, requires "control" and "target" parameters
+
+Response Format (Success):
+{
+  "success": true,
+  "num_qubits": 2,
+  "statevector": {
+    "00": {
+      "real": 0.7071067811865476,
+      "imag": 0.0,
+      "magnitude": 0.7071067811865476,
+      "probability": 0.5,
+      "phase": 0.0
+    },
+    "11": {
+      "real": 0.0,
+      "imag": -0.7071067811865476,
+      "magnitude": 0.7071067811865476,
+      "probability": 0.5,
+      "phase": -1.5707963267948966  // -π/2 radians
+    }
+  },
+  "measurement_probabilities": {
+    "00": 0.5,
+    "11": 0.5
+  },
+  "circuit_image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+  "bloch_image": null,  // Only for single-qubit circuits
+  "circuit_depth": 3,
+  "entanglement_measure": 0.693,  // Von Neumann entropy
+  "execution_time": 0.023,
+  "shots": 1024
+}
+
+Single-Qubit Response (with Bloch Sphere):
+{
+  "success": true,
+  "num_qubits": 1,
+  "statevector": {
+    "0": {
+      "real": 0.7071067811865476,
+      "imag": 0.0,
+      "magnitude": 0.7071067811865476,
+      "probability": 0.5
+    },
+    "1": {
+      "real": 0.7071067811865476,
+      "imag": 0.0,
+      "magnitude": 0.7071067811865476,
+      "probability": 0.5
+    }
+  },
+  "measurement_probabilities": {
+    "0": 0.5,
+    "1": 0.5
+  },
+  "circuit_image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+  "bloch_image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+  "bloch_coordinates": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "circuit_depth": 1,
+  "execution_time": 0.012
+}
+
+Implementation Details:
+• Automatically detects required number of qubits from gate definitions
+• Validates gate parameters and circuit structure
+• Constructs Qiskit QuantumCircuit with specified gates
+• Calculates full statevector with complex amplitudes
+• Performs measurement simulation with 1024 shots
+• Generates circuit diagram using IQP style
+• Creates Bloch sphere visualization for single qubits
+• Computes entanglement measures for multi-qubit systems
+• Provides comprehensive error handling and validation
+
+Error Handling:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Common Error Responses:
+
+1. Invalid Gate Error:
+{
+  "success": false,
+  "error": "Unsupported gate: 'invalid_gate'",
+  "error_code": "UNSUPPORTED_GATE",
+  "supported_gates": ["h", "x", "y", "z", "s", "t", "cx"],
+  "timestamp": "2025-08-28T10:30:00Z"
+}
+
+2. Missing Parameters Error:
+{
+  "success": false,
+  "error": "CNOT gate requires both 'control' and 'target' parameters",
+  "error_code": "MISSING_PARAMETERS",
+  "received_parameters": ["gate", "control"],
+  "required_parameters": ["gate", "control", "target"]
+}
+
+3. Qubit Index Error:
+{
+  "success": false,
+  "error": "Qubit index 5 exceeds maximum supported qubits (10)",
+  "error_code": "QUBIT_INDEX_ERROR",
+  "max_qubits": 10
+}
+
+4. Circuit Construction Error:
+{
+  "success": false,
+  "error": "Failed to construct quantum circuit: Invalid gate sequence",
+  "error_code": "CIRCUIT_CONSTRUCTION_ERROR",
+  "details": "Control and target qubits cannot be the same"
+}
+
+Performance Characteristics:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Response Times:
+  - Superdense Coding: ~30-50ms (typical)
+  - Custom Circuit (1-3 qubits): ~20-40ms
+  - Custom Circuit (4-6 qubits): ~40-80ms
+  - Custom Circuit (7-10 qubits): ~80-200ms
+
+• Memory Usage:
+  - Base64 circuit images: ~50-100KB
+  - Bloch sphere images: ~30-60KB
+  - JSON response size: ~2-10KB (without images)
+
+• Scalability:
+  - Maximum supported qubits: 10 (configurable)
+  - Maximum gates per circuit: 100 (configurable)
+  - Concurrent request handling: Limited by Django settings
+
+Security Considerations:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• CSRF Protection: Currently disabled (@csrf_exempt) for development
+• Input Validation: Comprehensive parameter validation
+• Resource Limits: Circuit complexity limits prevent DoS attacks
+• Error Sanitization: No sensitive server information exposed
+• Rate Limiting: Recommended for production deployment
+
+================================================================================
+INSTALLATION & SETUP GUIDE
+================================================================================
+
+System Requirements:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Minimum Requirements:
+• Python 3.8 or higher (Python 3.9+ recommended)
+• pip package manager (usually included with Python)
+• 4GB RAM (8GB+ recommended for complex circuits)
+• 2GB free disk space
+• Modern web browser with JavaScript ES6+ support
+
+Recommended Requirements:
+• Python 3.10 or 3.11 for optimal performance
+• 8GB+ RAM for multi-qubit simulations
+• SSD storage for faster package installation
+• Chrome, Firefox, Safari, or Edge (latest versions)
+
+Development Environment Setup:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Clone or Download the Project
+
+# Option A: If you have the source code
+git clone <repository-url>
+cd ionsafe
+
+# Option B: If downloading manually
+# Extract the project to a folder called 'ionsafe'
+cd ionsafe
+
+Step 2: Verify Python Installation
+
+# Check Python version
+python --version
+# Should show Python 3.8+ (if not, install Python from python.org)
+
+# Check pip version
+pip --version
+
+Step 3: Create Virtual Environment (Recommended)
+
+# Create virtual environment
+python -m venv quantum_env
+
+# Activate virtual environment
+# On Windows:
+quantum_env\Scripts\activate
+
+# On macOS/Linux:
+source quantum_env/bin/activate
+
+# You should see (quantum_env) in your terminal prompt
+
+Step 4: Install Dependencies
+
+# Install all required packages
+pip install -r requirements.txt
+
+# Verify installation
+pip list
+
+# Should include:
+# Django>=4.2.0
+# qiskit>=1.0.0
+# qiskit-aer>=0.14.0
+# matplotlib>=3.7.0
+# numpy>=1.24.0
+# Pillow>=10.0.0
+
+Step 5: Database Setup
+
+# Run initial migrations (creates SQLite database)
+python manage.py migrate
+
+# The output should show successful migration creation
+
+Step 6: Collect Static Files (Optional for Development)
+
+# Collect static files for production-like setup
+python manage.py collectstatic
+
+# Type 'yes' when prompted
+
+Step 7: Start Development Server
+
+# Start the Django development server
+python manage.py runserver
+
+# You should see output like:
+# Starting development server at http://127.0.0.1:8000/
+# Quit the server with CTRL+C
+
+Step 8: Access the Application
+
+# Open your web browser and navigate to:
+http://localhost:8000
+# or
+http://127.0.0.1:8000
+
+# You should see the IonSafe quantum simulator interface
+
+Troubleshooting Common Issues:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Issue 1: ModuleNotFoundError
+Problem: "No module named 'qiskit'" or similar
+Solution:
+# Ensure virtual environment is activated
+# Reinstall dependencies
+pip install -r requirements.txt --upgrade
+
+Issue 2: Port Already in Use
+Problem: "[Errno 48] Address already in use"
+Solution:
+# Use a different port
+python manage.py runserver 8001
+# Or find and kill the process using port 8000
+
+Issue 3: Matplotlib Backend Issues
+Problem: Circuit diagrams not displaying or backend errors
+Solution:
+# Install additional matplotlib dependencies
+pip install matplotlib[gui]
+# The app is configured to use 'Agg' backend for web compatibility
+
+Issue 4: Permission Errors (Windows)
+Problem: Permission denied during installation
+Solution:
+# Run command prompt as administrator
+# Or use --user flag:
+pip install -r requirements.txt --user
+
+Issue 5: Slow Installation
+Problem: Package installation taking too long
+Solution:
+# Use a different pip index
+pip install -r requirements.txt -i https://pypi.org/simple/
+# Or upgrade pip first
+pip install --upgrade pip
+
+Advanced Configuration:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Custom Settings Configuration:
+
+# Create a local_settings.py file for custom configuration
+# In ionsafe/local_settings.py:
+
+DEBUG = True  # Set to False for production
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'your-domain.com']
+
+# Custom database configuration (optional)
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'ionsafe_db',
+        'USER': 'your_username',
+        'PASSWORD': 'your_password',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+
+# For production, ensure you:
+# 1. Change SECRET_KEY in settings.py
+# 2. Set DEBUG = False
+# 3. Configure ALLOWED_HOSTS properly
+# 4. Set up a production database
+# 5. Configure static file serving
+
+Environment Variables Setup:
+
+# Create a .env file in the project root (optional)
+DJANGO_SECRET_KEY=your-secret-key-here
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+
+# Install python-dotenv to use .env files
+pip install python-dotenv
+
+Testing the Installation:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Run Django tests
+python manage.py test
+
+# Test Qiskit installation
+python -c "import qiskit; print('Qiskit version:', qiskit.__version__)"
+
+# Test API endpoints manually
+curl -X POST http://localhost:8000/api/simulate_sdc/ \
+     -H "Content-Type: application/json" \
+     -d '{"bits": "01"}'
+
+# Expected response should include "success": true
+
+Performance Optimization:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# For better performance, consider installing Intel Math Kernel Library
+pip install mkl
+
+# For GPU acceleration (if you have compatible hardware)
+pip install qiskit-aer-gpu
+
+# Monitor memory usage during large simulations
+# Recommended: 2GB RAM per qubit for circuits with >6 qubits
+
+Docker Setup (Optional):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Create Dockerfile in project root
+FROM python:3.10-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+RUN python manage.py collectstatic --noinput
+
+EXPOSE 8000
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+
+# Build and run with Docker
+docker build -t ionsafe .
+docker run -p 8000:8000 ionsafe
+
+================================================================================
+PRODUCTION DEPLOYMENT GUIDE
+================================================================================
+
+Production Environment Setup:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Production Checklist:
+✓ Change SECRET_KEY to a secure, random value
+✓ Set DEBUG = False
+✓ Configure ALLOWED_HOSTS for your domain
+✓ Set up production database (PostgreSQL/MySQL)
+✓ Configure static file serving
+✓ Set up HTTPS/SSL certificates
+✓ Configure logging for monitoring
+✓ Set up backup procedures
+✓ Configure monitoring and alerting
+✓ Implement rate limiting
+✓ Set up CSRF protection
+
+Step 1: Environment Configuration
+
+# Create production settings file: ionsafe/production_settings.py
+import os
+from .settings import *
+
+# Security Settings
+DEBUG = False
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'your-production-secret-key')
+ALLOWED_HOSTS = ['your-domain.com', 'www.your-domain.com']
+
+# Security Headers
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_HSTS_SECONDS = 31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+# Database Configuration (PostgreSQL Example)
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DB_NAME', 'ionsafe_prod'),
+        'USER': os.environ.get('DB_USER', 'ionsafe_user'),
+        'PASSWORD': os.environ.get('DB_PASSWORD'),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        'PORT': os.environ.get('DB_PORT', '5432'),
+        'OPTIONS': {
+            'sslmode': 'require',
+        }
+    }
+}
+
+# Static Files Configuration
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Logging Configuration
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '{levelname} {asctime} {module} {process:d} {thread:d} {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'file': {
+            'level': 'INFO',
+            'class': 'logging.FileHandler',
+            'filename': '/var/log/ionsafe/django.log',
+            'formatter': 'verbose',
+        },
+        'console': {
+            'level': 'ERROR',
+            'class': 'logging.StreamHandler',
+            'formatter': 'verbose',
+        },
+    },
+    'root': {
+        'handlers': ['file', 'console'],
+        'level': 'INFO',
+    },
+}
+
+Step 2: Web Server Configuration (Nginx + Gunicorn)
+
+# Install Gunicorn
+pip install gunicorn
+
+# Create Gunicorn configuration: gunicorn.conf.py
+bind = "127.0.0.1:8000"
+workers = 4
+worker_class = "sync"
+worker_connections = 1000
+max_requests = 1000
+max_requests_jitter = 100
+preload_app = True
+keepalive = 2
+timeout = 30
+graceful_timeout = 30
+
+# Start Gunicorn
+gunicorn --config gunicorn.conf.py ionsafe.wsgi:application
+
+# Nginx configuration: /etc/nginx/sites-available/ionsafe
+server {
+    listen 80;
+    server_name your-domain.com www.your-domain.com;
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name your-domain.com www.your-domain.com;
+
+    ssl_certificate /path/to/your/certificate.pem;
+    ssl_certificate_key /path/to/your/private.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512;
+    ssl_prefer_server_ciphers off;
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 300;
+        proxy_connect_timeout 300;
+        proxy_send_timeout 300;
+    }
+
+    location /static/ {
+        alias /path/to/your/project/staticfiles/;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Rate limiting for API endpoints
+    location /api/ {
+        limit_req zone=api burst=10 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+# Rate limiting configuration (add to nginx.conf http block)
+http {
+    limit_req_zone $binary_remote_addr zone=api:10m rate=10r/m;
+}
+
+Step 3: Database Setup (PostgreSQL)
+
+# Install PostgreSQL
+sudo apt-get install postgresql postgresql-contrib
+
+# Create database and user
+sudo -u postgres psql
+CREATE DATABASE ionsafe_prod;
+CREATE USER ionsafe_user WITH PASSWORD 'secure_password';
+GRANT ALL PRIVILEGES ON DATABASE ionsafe_prod TO ionsafe_user;
+ALTER USER ionsafe_user CREATEDB;
+\q
+
+# Install Python PostgreSQL adapter
+pip install psycopg2-binary
+
+# Run migrations
+python manage.py migrate --settings=ionsafe.production_settings
+
+Step 4: SSL/HTTPS Configuration
+
+# Using Let's Encrypt (recommended)
+sudo apt-get install certbot python3-certbot-nginx
+
+# Obtain SSL certificate
+sudo certbot --nginx -d your-domain.com -d www.your-domain.com
+
+# Auto-renewal setup (add to crontab)
+0 12 * * * /usr/bin/certbot renew --quiet
+
+Step 5: Process Management (Systemd)
+
+# Create systemd service: /etc/systemd/system/ionsafe.service
+[Unit]
+Description=IonSafe Quantum Simulator
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/your/project
+Environment="DJANGO_SETTINGS_MODULE=ionsafe.production_settings"
+ExecStart=/path/to/your/venv/bin/gunicorn \
+          --config /path/to/your/project/gunicorn.conf.py \
+          ionsafe.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+# Enable and start service
+sudo systemctl enable ionsafe
+sudo systemctl start ionsafe
+sudo systemctl status ionsafe
+
+Step 6: Monitoring and Logging
+
+# Create log directory
+sudo mkdir -p /var/log/ionsafe
+sudo chown www-data:www-data /var/log/ionsafe
+
+# Logrotate configuration: /etc/logrotate.d/ionsafe
+/var/log/ionsafe/*.log {
+    daily
+    missingok
+    rotate 52
+    compress
+    delaycompress
+    notifempty
+    create 644 www-data www-data
+    postrotate
+        systemctl reload ionsafe
+    endscript
+}
+
+# Health check endpoint (add to urls.py)
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from datetime import datetime
+
+@csrf_exempt
+def health_check(request):
+    return JsonResponse({'status': 'healthy', 'timestamp': datetime.now().isoformat()})
+
+# Monitor with external service (example using curl)
+#!/bin/bash
+# health_check.sh
+response=$(curl -s -o /dev/null -w "%{http_code}" https://your-domain.com/health/)
+if [ $response -ne 200 ]; then
+    echo "Health check failed with status $response" | mail -s "IonSafe Health Alert" admin@your-domain.com
+fi
+
+Security Hardening:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Enable CSRF Protection:
+   # Remove @csrf_exempt from views in production
+   # Configure CSRF_TRUSTED_ORIGINS in settings
+
+2. Implement Rate Limiting:
+   # Install django-ratelimit
+   pip install django-ratelimit
+   
+   # Apply to API views
+   from django_ratelimit.decorators import ratelimit
+   
+   @ratelimit(key='ip', rate='10/m', method='POST')
+   def simulate_superdense_coding(request):
+       # existing code
+
+3. Add Request Logging:
+   # Install django-request-logging
+   pip install django-request-logging
+   
+   # Add to MIDDLEWARE in settings
+   'request_logging.middleware.LoggingMiddleware'
+
+4. Security Headers:
+   # Install django-security
+   pip install django-security
+   
+   # Configure security headers in settings
+
+Backup Strategy:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Database backup script: backup_db.sh
+#!/bin/bash
+DATE=$(date +"%Y%m%d_%H%M%S")
+BACKUP_DIR="/backup/ionsafe"
+mkdir -p $BACKUP_DIR
+
+pg_dump -h localhost -U ionsafe_user ionsafe_prod > $BACKUP_DIR/ionsafe_$DATE.sql
+gzip $BACKUP_DIR/ionsafe_$DATE.sql
+
+# Keep only last 30 days of backups
+find $BACKUP_DIR -name "ionsafe_*.sql.gz" -mtime +30 -delete
+
+# Schedule with cron (daily at 2 AM)
+0 2 * * * /path/to/backup_db.sh
+
+Performance Optimization:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Enable Caching:
+   # Install Redis
+   sudo apt-get install redis-server
+   pip install django-redis
+   
+   # Configure in settings
+   CACHES = {
+       'default': {
+           'BACKEND': 'django_redis.cache.RedisCache',
+           'LOCATION': 'redis://127.0.0.1:6379/1',
+           'OPTIONS': {
+               'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+           }
+       }
+   }
+
+2. Database Connection Pooling:
+   # Install psycopg2 with connection pooling
+   pip install psycopg2[pool]
+   
+   # Configure in settings
+   DATABASES['default']['OPTIONS']['MAX_CONNS'] = 20
+
+3. Static File Optimization:
+   # Enable compression
+   STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+   
+   # Configure browser caching
+   WHITENOISE_MAX_AGE = 31536000  # 1 year
+
+Monitoring Solutions:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Application Performance Monitoring:
+   # Install Sentry for error tracking
+   pip install sentry-sdk[django]
+   
+   # Configure in settings
+   import sentry_sdk
+   from sentry_sdk.integrations.django import DjangoIntegration
+   
+   sentry_sdk.init(
+       dsn="your-sentry-dsn",
+       integrations=[DjangoIntegration()],
+       traces_sample_rate=0.1,
+   )
+
+2. Server Monitoring:
+   # Install and configure Prometheus + Grafana
+   # Or use cloud monitoring solutions (AWS CloudWatch, etc.)
+
+3. Log Analysis:
+   # Use ELK Stack (Elasticsearch, Logstash, Kibana)
+   # Or cloud solutions (AWS CloudWatch Logs, etc.)
+
+Scaling Considerations:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Horizontal Scaling:
+   • Deploy multiple application instances behind a load balancer
+   • Use shared Redis cache for session storage
+   • Configure database read replicas for better performance
+
+2. Vertical Scaling:
+   • Increase server resources (CPU, RAM) for quantum simulations
+   • Optimize Qiskit performance with Intel MKL
+   • Consider GPU acceleration for large circuits
+
+3. CDN Integration:
+   • Use CloudFlare or AWS CloudFront for static assets
+   • Cache circuit images and visualizations
+   • Implement edge caching for better global performance
+
+================================================================================
+USAGE GUIDE & EXAMPLES
+================================================================================
+
+Getting Started with IonSafe:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IonSafe offers two primary modes of operation:
+1. **Superdense Coding Simulator** - Educational quantum communication protocol
+2. **Custom Circuit Builder** - Design and simulate your own quantum circuits
+
+Superdense Coding Tutorial:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Understanding the Protocol
+Superdense coding allows Alice to send 2 classical bits to Bob using only 1 qubit,
+thanks to quantum entanglement. This demonstrates the power of quantum information.
+
+Step 2: Select Your Message
+1. Open IonSafe in your browser (http://localhost:8000)
+2. Ensure "Superdense Coding" mode is selected (default)
+3. In the dropdown menu, select the 2-bit message Alice wants to send:
+   • "00" - Apply Identity (no operation)
+   • "01" - Apply Pauli-X gate
+   • "10" - Apply Pauli-Z gate
+   • "11" - Apply both Pauli-X and Pauli-Z gates
+
+Step 3: Run the Simulation
+1. Click "🚀 Simulate Superdense Coding" button
+2. Watch the animated circuit visualization
+3. Observe the step-by-step quantum protocol execution
+4. View the probability distribution and decoded results
+
+Step 4: Use Step-by-Step Mode (Advanced)
+1. Toggle the "Step-by-step Mode" switch
+2. Use "➡️ Next" and "⬅️ Previous" buttons to navigate
+3. Watch the detailed 7-step analysis:
+   - Step 1: Initial state |00⟩
+   - Step 2: Bell pair creation (H + CNOT)
+   - Step 3: Alice's encoding operation
+   - Step 4: Quantum state after encoding
+   - Step 5: Bob's decoding CNOT
+   - Step 6: Bob's Hadamard operation
+   - Step 7: Final measurement
+
+Step 5: Explore Learning Materials
+1. Click through the 5 learning tabs:
+   - **Overview**: Protocol introduction
+   - **Bell Pair**: Entanglement explanation
+   - **Encoding**: Alice's operations
+   - **Decoding**: Bob's operations
+   - **Measurement**: Result extraction
+2. Read the detailed explanations for each concept
+3. Correlate the theory with the visual circuit
+
+Custom Circuit Building Tutorial:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Switch to Custom Mode
+1. Click the "Custom Circuit" mode button
+2. The interface will switch to circuit building mode
+3. Notice the gate palette on the left side
+
+Step 2: Configure Your Circuit
+1. Set the number of qubits (1-10) using the input field
+2. Click "Update" to apply the qubit count
+3. You'll see qubit lines with drop zones for gates
+
+Step 3: Add Quantum Gates
+1. **Single-Qubit Gates**: Drag H, X, Y, Z, S, or T gates from the palette
+2. **Two-Qubit Gates**: Drag CNOT gate and specify control/target qubits
+3. Drop gates onto the circuit canvas at desired positions
+4. Gates will appear immediately in the main circuit visualization
+
+Step 4: Simulate Your Circuit
+1. Click "🎯 Simulate Custom Circuit" button
+2. View comprehensive results:
+   - Statevector with complex amplitudes
+   - Measurement probabilities
+   - Circuit diagram
+   - Bloch sphere (for single qubits)
+
+Step 5: Analyze Results
+1. **Statevector Section**: Shows quantum state amplitudes
+2. **Probability Section**: Displays measurement outcomes
+3. **Circuit Image**: Professional-quality diagram
+4. **Bloch Sphere**: 3D visualization (single qubit only)
+
+Practical Examples:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Example 1: Creating Superposition
+Objective: Put a qubit in superposition state |+⟩ = (|0⟩ + |1⟩)/√2
+
+Steps:
+1. Switch to Custom Circuit mode
+2. Set qubits to 1
+3. Drag Hadamard (H) gate to position 0 on qubit 0
+4. Simulate the circuit
+
+Expected Results:
+- Statevector: |0⟩ and |1⟩ with 0.707 amplitude each
+- Probabilities: 50% chance of measuring 0 or 1
+- Bloch sphere: Point on X-axis showing superposition
+
+Example 2: Bell State Creation
+Objective: Create maximally entangled Bell state |Φ+⟩ = (|00⟩ + |11⟩)/√2
+
+Steps:
+1. Set qubits to 2
+2. Drag H gate to qubit 0, position 0
+3. Drag CNOT gate to position 1 (control: qubit 0, target: qubit 1)
+4. Simulate the circuit
+
+Expected Results:
+- Statevector: |00⟩ and |11⟩ with 0.707 amplitude each
+- Probabilities: 50% |00⟩, 50% |11⟩, 0% for |01⟩ and |10⟩
+- Demonstrates quantum entanglement
+
+Example 3: Phase Flip Demonstration
+Objective: Show the effect of Z gate on superposition
+
+Steps:
+1. Set qubits to 1
+2. Add H gate at position 0 (creates superposition)
+3. Add Z gate at position 1 (applies phase flip)
+4. Add H gate at position 2 (converts back to computational basis)
+5. Simulate the circuit
+
+Expected Results:
+- Final state: |1⟩ (the Z gate flips |0⟩ and |1⟩ phases in superposition)
+- Demonstrates quantum interference
+
+Example 4: Three-Qubit GHZ State
+Objective: Create a three-qubit entangled state |GHZ⟩ = (|000⟩ + |111⟩)/√2
+
+Steps:
+1. Set qubits to 3
+2. Add H gate to qubit 0, position 0
+3. Add CNOT gate: control=0, target=1, position 1
+4. Add CNOT gate: control=0, target=2, position 2
+5. Simulate the circuit
+
+Expected Results:
+- Only |000⟩ and |111⟩ states with 50% probability each
+- All other basis states have 0% probability
+- Maximum three-qubit entanglement
+
+Troubleshooting Common Issues:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Issue 1: Gates Not Appearing
+Problem: Dragged gates don't show up on circuit
+Solution:
+- Ensure you're in Custom Circuit mode
+- Drag gates to the highlighted drop zones
+- Check that the number of qubits is set correctly
+- Refresh the page if the interface becomes unresponsive
+
+Issue 2: CNOT Gate Placement
+Problem: CNOT gate not working properly
+Solution:
+- Ensure control and target qubits are different
+- Verify you're dropping on valid qubit lines
+- Control qubit must be valid (0 to n-1)
+- Target qubit must be valid (0 to n-1)
+
+Issue 3: Simulation Errors
+Problem: "Error" message appears during simulation
+Solution:
+- Check that gates are placed correctly
+- Verify network connection
+- Ensure the backend server is running
+- Try with a simpler circuit first
+
+Issue 4: Slow Performance
+Problem: Simulations take too long or browser becomes slow
+Solution:
+- Reduce the number of qubits (start with 1-3)
+- Limit the number of gates in the circuit
+- Close other browser tabs
+- Ensure your computer meets system requirements
+
+Advanced Features:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. **State Management in Step-by-Step Mode**:
+   - Navigate through quantum protocol steps
+   - Each step saves complete circuit state
+   - Previous button restores exact previous state
+   - Visual effects show qubit evolution
+
+2. **Probability Analysis**:
+   - Real-time histogram updates
+   - Color-coded probability bars
+   - Integration with simulation results
+   - Most likely outcome highlighting
+
+3. **Circuit Visualization Features**:
+   - SVG-based scalable graphics
+   - Animated qubit movement
+   - Gate activation effects
+   - Professional-quality output
+
+4. **Educational Integration**:
+   - Learning tabs with detailed explanations
+   - Visual correlation with circuit operations
+   - Progressive complexity introduction
+   - Quantum concept demonstrations
+
+Keyboard Shortcuts:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- **Space**: Toggle step-by-step mode (when available)
+- **Arrow Right**: Next step in step-by-step mode
+- **Arrow Left**: Previous step in step-by-step mode
+- **Enter**: Simulate current circuit
+- **Escape**: Clear current circuit (Custom mode)
+- **Ctrl+R**: Refresh/reset application
+
+Best Practices:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. **Start Simple**: Begin with 1-2 qubits and basic gates
+2. **Learn Gradually**: Use the learning tabs to understand concepts
+3. **Experiment**: Try different gate combinations to see effects
+4. **Use Step-by-Step**: Enable for detailed protocol understanding
+5. **Monitor Performance**: Larger circuits require more computational resources
+6. **Save Ideas**: Use screenshots to document interesting circuits
+7. **Understand Results**: Focus on understanding quantum states and probabilities
+
+Educational Use Cases:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. **Classroom Demonstrations**:
+   - Project the interface for live quantum computing demos
+   - Use step-by-step mode to explain protocols
+   - Show students real quantum behavior
+
+2. **Homework Assignments**:
+   - Ask students to create specific quantum states
+   - Analyze provided circuits and predict outcomes
+   - Compare theoretical calculations with simulation results
+
+3. **Laboratory Exercises**:
+   - Implement quantum algorithms step-by-step
+   - Explore quantum interference and entanglement
+   - Measure quantum circuit complexity
+
+4. **Research Projects**:
+   - Design custom quantum protocols
+   - Test quantum computing concepts
+   - Validate theoretical quantum mechanics predictions
+
+Integration with External Tools:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. **Qiskit Integration**:
+   - Results are generated using IBM Qiskit
+   - Compatible with Qiskit circuit syntax
+   - Can be extended to use real quantum hardware
+
+2. **Data Export**:
+   - Circuit diagrams available as base64 PNG images
+   - JSON API responses for programmatic access
+   - Screenshot capabilities for documentation
+
+3. **Learning Management Systems**:
+   - Embed in course websites
+   - Link to external quantum computing resources
+   - Integrate with online learning platforms
+
+================================================================================
+PERFORMANCE CHARACTERISTICS
+================================================================================
+
+Simulation Performance:
+- Quantum simulations complete within reasonable time for up to 10 qubits
+- Real-time visualization updates with minimal latency
+- Efficient state management with Map-based storage
+- Optimized animation system with CSS transitions
+
+Memory Management:
+- Automatic cleanup of saved states when starting new simulations
+- Efficient SVG rendering with minimal DOM manipulation
+- Progressive loading of quantum states
+- Optimized JavaScript execution with modern ES6+ features
+
+User Experience:
+- Responsive design for various screen sizes
+- Smooth animations with 60fps targeting
+- Instant feedback for user interactions
+- Progressive enhancement with accessibility considerations
+
+================================================================================
+FUTURE ENHANCEMENT POSSIBILITIES
+================================================================================
+
+Technical Enhancements:
+- Additional quantum gates (Toffoli, Fredkin, etc.)
+- Quantum error correction demonstrations
+- More complex quantum algorithms (Shor's, Grover's)
+- Real quantum hardware integration via Qiskit providers
+- Advanced quantum noise modeling
+
+Educational Features:
+- Interactive quantum algorithm tutorials
+- Quantum programming exercises
+- Assessment and progress tracking
+- Multi-language support
+- Advanced quantum concept explanations
+
+User Experience Improvements:
+- User authentication and progress saving
+- Custom circuit sharing capabilities
+- Advanced visualization options
+- Mobile application development
+- Collaborative learning features
+
+================================================================================
+TECHNICAL SPECIFICATIONS SUMMARY
+================================================================================
+
+Code Metrics:
+- JavaScript: ~3900 lines (app.js)
+- CSS: ~1400 lines (style.css)
+- Python: ~300 lines (Django backend)
+- HTML: ~350 lines (main interface)
+
+Browser Support:
+- Modern browsers with ES6+ support
+- Chrome, Firefox, Safari, Edge
+- Mobile browser compatibility
+- SVG animation support required
+
+Performance Requirements:
+- Client-side: Modern CPU for JavaScript execution
+- Server-side: Python 3.8+ with sufficient RAM for Qiskit
+- Network: Standard broadband for real-time updates
+- Storage: Minimal database requirements (SQLite suitable)
+
+================================================================================
+CONCLUSION
+================================================================================
+
+IonSafe represents a comprehensive quantum computing education platform that 
+combines advanced web technologies with cutting-edge quantum simulation 
+capabilities. The project demonstrates complex quantum concepts through 
+interactive visualizations, making quantum computing accessible to students 
+and educators.
+
+The implementation showcases modern web development practices, including 
+component-based architecture, state management patterns, and advanced 
+animation systems, all while maintaining educational value and scientific 
+accuracy in quantum computing demonstrations.
+
+For questions, contributions, or support, please refer to the project 
+repository and documentation.
+
+================================================================================
+Last Updated: August 28, 2025
+Version: 1.0
+Documentation Author: IonSafe Development Team
+================================================================================

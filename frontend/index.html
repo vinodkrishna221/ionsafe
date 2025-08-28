@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ion safe</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔬 Ion safe</h1>
+            <p>Explore Superdense Coding and build custom quantum circuits</p>
+        </header>
+
+        <!-- Permanent Circuit Panel -->
+        <div class="circuit-panel">
+            <div class="circuit-header">
+                <h2>🔬 Quantum Circuit Visualization</h2>
+                <p>Interactive circuit design - drag gates here or watch simulations</p>
+            </div>
+            <div class="circuit-mode-selector">
+                <button id="modeSuperdense" class="mode-btn active">Superdense Coding</button>
+                <button id="modeCustom" class="mode-btn">Custom Circuit</button>
+            </div>
+            
+            <!-- Main Circuit and Probability Container -->
+            <div class="circuit-main-container">
+                <!-- Circuit Visualization -->
+                <div class="circuit-section">
+                    <div id="animatedCircuit" class="animated-circuit">
+                        <svg id="circuitSvg" width="100%" height="300">
+                            <!-- Circuit will be drawn here -->
+                        </svg>
+                        <div id="circuitStatus" class="circuit-status">Ready to simulate...</div>
+                        
+                        <!-- Step-by-step controls -->
+                        <div class="step-controls hidden" id="stepControls">
+                            <div class="step-toggle">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="stepByStepToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <span>Step-by-step Mode</span>
+                            </div>
+                            <div class="step-progress">
+                                <div class="step-progress-bar" id="stepProgressBar"></div>
+                            </div>
+                            <div class="step-navigation hidden" id="stepNavigation">
+                                <button id="prevStep" class="btn btn-secondary">⬅️ Previous</button>
+                                <span id="stepIndicator" class="step-indicator">Step 1 of 7</span>
+                                <button id="nextStep" class="btn btn-secondary">➡️ Next</button>
+                            </div>
+                        </div>
+                        
+                        <div class="circuit-simulate-controls">
+                            <button id="simulateVisualizerSDC" class="btn btn-primary hidden">🚀 Simulate Superdense</button>
+                            <button id="simulateVisualizerCustom" class="btn btn-primary hidden">🎯 Simulate Custom Circuit</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Probability Panel -->
+                <div class="probability-panel">
+                    <div class="probability-header">
+                        <h3>📊 Probability Analysis</h3>
+                        <p>Real-time quantum state probabilities</p>
+                    </div>
+                    <div id="probabilityChart" class="probability-chart">
+                        <div class="chart-placeholder">
+                            <div class="placeholder-icon">📊</div>
+                            <p>Run a simulation to see probability distributions</p>
+                        </div>
+                    </div>
+                    <div class="probability-info">
+                        <div class="info-item">
+                            <span class="label">Total Shots:</span>
+                            <span id="totalShots" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Most Likely:</span>
+                            <span id="mostLikely" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sections">
+            <!-- Superdense Coding Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>📡 Superdense Coding Simulator</h2>
+                    <p>Send 2 classical bits using 1 qubit through quantum entanglement</p>
+                </div>
+
+                <div class="controls">
+                    <div class="input-group">
+                        <label for="bitsSelect">Select 2 classical bits to encode:</label>
+                        <select id="bitsSelect" class="select">
+                            <option value="00">00 - Apply Identity (I)</option>
+                            <option value="01">01 - Apply Pauli-X</option>
+                            <option value="10">10 - Apply Pauli-Z</option>
+                            <option value="11">11 - Apply Pauli-XZ</option>
+                        </select>
+                    </div>
+
+                    <button id="simulateSDC" class="btn btn-primary">
+                        🚀 Simulate Superdense Coding
+                    </button>
+                </div>
+
+                <div id="sdcResults" class="results hidden">
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <h3>Input Bits</h3>
+                            <div id="inputBits" class="result-value"></div>
+                        </div>
+                        <div class="result-item">
+                            <h3>Decoded Bits</h3>
+                            <div id="decodedBits" class="result-value"></div>
+                        </div>
+                    </div>
+
+                    <div class="probabilities">
+                        <h3>Measurement Probabilities</h3>
+                        <div id="probabilities" class="prob-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Learning Tab -->
+                <div class="learning-section">
+                    <div class="learning-header">
+                        <h3>📚 Learn: Superdense Coding Protocol</h3>
+                        <p>Understanding quantum communication step by step</p>
+                    </div>
+                    
+                    <div class="learning-tabs">
+                        <button class="learn-tab-btn active" data-tab="overview">Overview</button>
+                        <button class="learn-tab-btn" data-tab="step1">Bell Pair</button>
+                        <button class="learn-tab-btn" data-tab="step2">Encoding</button>
+                        <button class="learn-tab-btn" data-tab="step3">Decoding</button>
+                        <button class="learn-tab-btn" data-tab="step4">Measurement</button>
+                    </div>
+                    
+                    <div id="learningContent" class="learning-content">
+                        <div class="learn-tab-content active" data-content="overview">
+                            <h4>Superdense Coding Protocol</h4>
+                            <p>Superdense coding allows Alice to send 2 classical bits to Bob using only 1 qubit, thanks to quantum entanglement. This demonstrates the power of quantum communication.</p>
+                            <div class="key-points">
+                                <div class="point">
+                                    <strong>Key Concept:</strong> Send 2 bits with 1 qubit
+                                </div>
+                                <div class="point">
+                                    <strong>Quantum Resource:</strong> Entangled Bell pair
+                                </div>
+                                <div class="point">
+                                    <strong>Applications:</strong> Quantum communication protocols
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="learn-tab-content" data-content="step1">
+                            <h4>Step 1: Bell Pair Creation</h4>
+                            <p>First, we create an entangled Bell pair between Alice and Bob's qubits.</p>
+                            <div class="step-details">
+                                <div class="operation">H |0⟩ → Create superposition</div>
+                                <div class="operation">CNOT → Create entanglement</div>
+                                <div class="result">Result: |00⟩ + |11⟩ (Bell state)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="learn-tab-content" data-content="step2">
+                            <h4>Step 2: Alice's Encoding</h4>
+                            <p id="encodingExplanation">Alice applies operations based on her 2-bit message to encode information in the entangled state.</p>
+                            <div class="encoding-options">
+                                <div class="encoding-item">00 → Identity (I) - No operation</div>
+                                <div class="encoding-item">01 → Pauli-X - Bit flip</div>
+                                <div class="encoding-item">10 → Pauli-Z - Phase flip</div>
+                                <div class="encoding-item">11 → X then Z - Both operations</div>
+                            </div>
+                        </div>
+                        
+                        <div class="learn-tab-content" data-content="step3">
+                            <h4>Step 3: Bob's Decoding</h4>
+                            <p>Bob applies a CNOT followed by a Hadamard gate to decode Alice's message.</p>
+                            <div class="step-details">
+                                <div class="operation">CNOT → Disentangle qubits</div>
+                                <div class="operation">H → Remove superposition</div>
+                                <div class="result">Prepares qubits for measurement</div>
+                            </div>
+                        </div>
+                        
+                        <div class="learn-tab-content" data-content="step4">
+                            <h4>Step 4: Measurement</h4>
+                            <p>Finally, Bob measures both qubits to recover Alice's original 2-bit message.</p>
+                            <div class="measurement-info">
+                                <div class="measure-result">Qubit 0 → First bit</div>
+                                <div class="measure-result">Qubit 1 → Second bit</div>
+                                <div class="success-rate">Success Rate: ~100% (perfect protocol)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sdcError" class="error hidden"></div>
+                <div id="sdcLoading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Simulating quantum circuit...</p>
+                </div>
+            </section>
+
+            <!-- Custom Circuit Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>⚡ Custom Circuit Builder</h2>
+                    <p>Drag and drop gates to build your quantum circuits</p>
+                </div>
+
+                <!-- Gate Palette -->
+                <div class="gate-palette">
+                    <h3>Gate Palette</h3>
+                    <div class="gate-palette-grid">
+                        <div class="draggable-gate" data-gate="h" draggable="true">
+                            <div class="gate-visual">H</div>
+                            <span>Hadamard</span>
+                        </div>
+                        <div class="draggable-gate" data-gate="x" draggable="true">
+                            <div class="gate-visual">X</div>
+                            <span>Pauli-X</span>
+                        </div>
+                        <div class="draggable-gate" data-gate="y" draggable="true">
+                            <div class="gate-visual">Y</div>
+                            <span>Pauli-Y</span>
+                        </div>
+                        <div class="draggable-gate" data-gate="z" draggable="true">
+                            <div class="gate-visual">Z</div>
+                            <span>Pauli-Z</span>
+                        </div>
+                        <div class="draggable-gate" data-gate="s" draggable="true">
+                            <div class="gate-visual">S</div>
+                            <span>Phase</span>
+                        </div>
+                        <div class="draggable-gate" data-gate="t" draggable="true">
+                            <div class="gate-visual">T</div>
+                            <span>T-gate</span>
+                        </div>
+                        <div class="draggable-gate" data-gate="cx" draggable="true">
+                            <div class="gate-visual">⊕</div>
+                            <span>CNOT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Circuit Canvas -->
+                <div class="circuit-canvas">
+                    <h3>Circuit Design</h3>
+                    <div class="circuit-controls">
+                        <label>Number of Qubits:</label>
+                        <input type="number" id="numQubitsInput" min="1" max="5" value="2" class="input">
+                        <button id="updateQubits" class="btn btn-secondary">Update</button>
+                        <button id="clearCustomCircuit" class="btn btn-danger">Clear All</button>
+                    </div>
+                    
+                    <div id="customCircuitCanvas" class="custom-circuit-canvas">
+                        <!-- Circuit will be drawn here -->
+                    </div>
+                </div>
+
+                <button id="simulateCustom" class="btn btn-primary">
+                    🎯 Simulate Custom Circuit
+                </button>
+
+                <div id="customResults" class="results hidden">
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <h3>Number of Qubits</h3>
+                            <div id="numQubits" class="result-value"></div>
+                        </div>
+                    </div>
+
+                    <div class="statevector">
+                        <h3>Quantum State</h3>
+                        <div id="statevector" class="statevector-grid"></div>
+                    </div>
+
+                    <div class="probabilities">
+                        <h3>Measurement Probabilities</h3>
+                        <div id="customProbabilities" class="prob-grid"></div>
+                    </div>
+
+                    <div id="blochSphere" class="bloch-sphere hidden">
+                        <h3>Bloch Sphere (Single Qubit)</h3>
+                        <div id="blochImage" class="circuit-image"></div>
+                    </div>
+                </div>
+
+                <div id="customError" class="error hidden"></div>
+                <div id="customLoading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Simulating quantum circuit...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Built with Django & Qiskit | Quantum Computing Simulator</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
