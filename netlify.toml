@@ -1,0 +1,15 @@
+[build]
+  command = "pip install -r requirements.txt && python manage.py collectstatic --noinput"
+  publish = "static/"
+
+[build.env]
+  DJANGO_SETTINGS_MODULE = "ionsafe.settings"
+
+[context.production]
+  environment = { DJANGO_SETTINGS_MODULE = "ionsafe.settings" }
+
+[context.deploy-preview]
+  environment = { DJANGO_SETTINGS_MODULE = "ionsafe.settings" }
+
+[context.branch-deploy]
+  environment = { DJANGO_SETTINGS_MODULE = "ionsafe.settings" }
